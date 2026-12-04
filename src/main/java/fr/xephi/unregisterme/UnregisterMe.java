@@ -80,7 +80,9 @@ public final class UnregisterMe extends JavaPlugin {
     @Override
     public void onDisable() {
         logger.info("Closing DBCP...");
-        dataSource.close();
+        if (dataSource != null) {
+            dataSource.close();
+        }
         if (fileHandler != null) {
             fileHandler.close();
         }
